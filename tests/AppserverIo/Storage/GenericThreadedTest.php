@@ -31,7 +31,7 @@ use AppserverIo\Storage\Mock\MockThreadedContext;
  * @link      http://github.com/appserver-io/storage
  * @link      http://www.appserver.io
  */
-class GenericThreadedTest extends \PHPUnit_Framework_TestCase
+class GenericThreadedTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -60,7 +60,7 @@ class GenericThreadedTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->storage = new GenericThreaded();
     }

@@ -59,7 +59,7 @@ class ApcuStorage extends AbstractStorage
     public function set($entryIdentifier, $data, array $tags = array(), $lifetime = null)
     {
         // add the passed value to the storage
-        apc_store($entryIdentifier, $data, $lifetime);
+        apcu_store($entryIdentifier, $data, (int) $lifetime);
 
         // if tags has been set, tag the data additionally
         foreach ($tags as $tag) {
@@ -71,7 +71,7 @@ class ApcuStorage extends AbstractStorage
             } else {
                 $tagData = array($entryIdentifier);
             }
-            apc_store($tag, $tagData);
+            apcu_store($tag, $tagData);
         }
     }
 
@@ -85,7 +85,7 @@ class ApcuStorage extends AbstractStorage
      */
     public function get($entryIdentifier)
     {
-        return apc_fetch($entryIdentifier);
+        return apcu_fetch($entryIdentifier);
     }
 
     /**
@@ -98,7 +98,7 @@ class ApcuStorage extends AbstractStorage
      */
     public function has($entryIdentifier)
     {
-        return apc_exists($entryIdentifier);
+        return apcu_exists($entryIdentifier);
     }
 
     /**
@@ -111,7 +111,7 @@ class ApcuStorage extends AbstractStorage
      */
     public function remove($entryIdentifier)
     {
-        return apc_delete($entryIdentifier);
+        return apcu_delete($entryIdentifier);
     }
 
     /**
@@ -122,7 +122,7 @@ class ApcuStorage extends AbstractStorage
      */
     public function getAllKeys()
     {
-        $iter = new \APCIterator('user');
+        $iter = new \APCUIterator();
         $keys = array();
         foreach ($iter as $item) {
             echo $keys[] = $item['key'];

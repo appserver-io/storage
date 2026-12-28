@@ -8,7 +8,8 @@
 		"interface",
 		"storage"
 	],
-	"authors" : [{
+	"authors" : [
+		{
 			"name" : "Tim Wagner",
 			"email" : "tw@appserver.io",
 			"homepage" : "http://www.appserver.io",
@@ -16,11 +17,10 @@
 		}
 	],
 	"require" : {
-		"php" : ">=5.6.0 < 8.0"
+		"php" : ">=8.2"
 	},
 	"require-dev" : {
-		"appserver-io/build" : "~1.0",
-		"krakjoe/pthreads-polyfill" : "dev-master"
+		"phpunit/phpunit" : "^10.5"
 	},
 	"suggest" : {
 		"ext-pthreads" : ">=2.0.10"

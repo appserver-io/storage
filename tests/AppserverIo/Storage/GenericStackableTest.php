@@ -31,7 +31,7 @@ use AppserverIo\Storage\Mock\MockContext;
  * @link      http://github.com/appserver-io/storage
  * @link      http://www.appserver.io
  */
-class GenericStackableTest extends \PHPUnit_Framework_TestCase
+class GenericStackableTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -60,7 +60,7 @@ class GenericStackableTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->storage = new GenericStackable();
     }
