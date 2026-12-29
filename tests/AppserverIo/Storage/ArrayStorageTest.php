@@ -29,7 +29,7 @@ namespace AppserverIo\Storage;
  * @link      http://github.com/appserver-io/storage
  * @link      http://www.appserver.io
  */
-class ArrayStorageTest extends \PHPUnit_Framework_TestCase
+class ArrayStorageTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -44,7 +44,7 @@ class ArrayStorageTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->storage = new ArrayStorage(md5(__CLASS__));
     }
